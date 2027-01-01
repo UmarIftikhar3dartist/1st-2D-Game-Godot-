@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://5xecrbtlj0yg"]
+
+[ext_resource type="FontFile" uid="uid://cgwfm0yty8mwt" path="res://font/Xolonium-Regular.ttf" id="1_37p78"]
+[ext_resource type="Script" uid="uid://do6s6muyyntet" path="res://hud.gd" id="1_64ctp"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1617636526]
+script = ExtResource("1_64ctp")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=2016021039]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.5
+offset_right = 22.5
+offset_bottom = 78.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 64
+text = "0"
+
+[node name="Message2" type="Label" parent="." unique_id=938303266]
+custom_maximum_size = Vector2(1, -1)
+offset_left = 145.0
+offset_top = 198.0
+offset_right = 146.0
+offset_bottom = 438.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 64
+text = "Dodge The Creeps"
+autowrap_mode = 2
+
+[node name="Message" type="Label" parent="." unique_id=208932785]
+visible = false
+custom_maximum_size = Vector2(1, 1)
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -0.5
+offset_top = 359.5
+offset_right = 0.5
+offset_bottom = -359.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 64
+text = "Dodge The Creeps
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="." unique_id=1340829874]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.5
+offset_top = 210.0
+offset_right = 88.5
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 64
+text = "Start"
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=1165069020]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]

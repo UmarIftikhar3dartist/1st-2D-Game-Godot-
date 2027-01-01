@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bnuehuit3mwsc"]
+
+[ext_resource type="Texture2D" uid="uid://dcu267pp5tsrp" path="res://font/enemyFlyingAlt_1.png" id="1_5bhu7"]
+[ext_resource type="Script" uid="uid://cwy2b0s22t5g3" path="res://mob.gd" id="1_ejbti"]
+[ext_resource type="Texture2D" uid="uid://d3pjnrwsyql77" path="res://art/enemyWalking_1.png" id="1_r6b5h"]
+[ext_resource type="Texture2D" uid="uid://cwdcj6maraxb7" path="res://art/enemyWalking_2.png" id="2_6frnq"]
+[ext_resource type="Texture2D" uid="uid://byl5nn40pby8b" path="res://font/enemyFlyingAlt_2.png" id="2_ejbti"]
+[ext_resource type="Texture2D" uid="uid://dhpsb5qf28tnb" path="res://font/enemySwimming_1.png" id="3_ch7wj"]
+[ext_resource type="Texture2D" uid="uid://bqe02x31qefha" path="res://font/enemySwimming_2.png" id="4_x4v8o"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8022j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5bhu7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ejbti")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ch7wj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_x4v8o")
+}],
+"loop": 1,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_r6b5h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6frnq")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_ch7wj"]
+script/source = "extends AnimatedSprite2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	pass
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5bhu7"]
+radius = 49.333336
+height = 136.0
+
+[node name="Mob" type="RigidBody2D" unique_id=34566110 groups=["mobs"]]
+scale = Vector2(0.75, 0.75)
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_ejbti")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1227494873]
+sprite_frames = SubResource("SpriteFrames_8022j")
+animation = &"swim"
+script = SubResource("GDScript_ch7wj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2119490510]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_5bhu7")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1211730045]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
